@@ -13,7 +13,7 @@
 | Save | 編集中のDMSファイルを上書きします |
 | SaveAs | 編集中のDMSファイルを別名で保存します |
 | Export > Midi | MIDIファイルを出力します |
-| Export > Video | シーケンスを動画として保存します。  Playerウィンドウの設定と [Config]-[Video] の設定を元に動画を作成します。（対応形式：MP4）|
+| Export > Video | シーケンスを動画として保存します。Playerウィンドウの設定と [Config]-[Video] の設定を元に動画を作成します。（対応形式：MP4）|
 | Import | MIDIファイルを取込みます。 ※未サポート |
 
 ### Ch選択
