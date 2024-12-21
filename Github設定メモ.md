@@ -1,16 +1,11 @@
 # Actions によるビルド設定
 
-## 署名の作成  
+## 署名の作成
+[証明書の選択]より、証明書の作成を行う。
+<img width="854" alt="image" src="https://github.com/drumsmidi/DrumMidieditorApp/assets/172901992/ccb93cb9-a3d2-4632-b317-011920e79260">
 
-
-
-## Githubへの署名登録  
-
-証明書の設定 参考URL  
-https://devlog.grapecity.co.jp/github-actions-wpf-netcore/  
-https://zenn.dev/nuits_jp/articles/2023-07-04-net-wpf-build-with-actions  
-
-1. Visual Studioで［ツール］－［コマンドライン］－［開発者用 PowerShell］をクリックしてPowerShellを起動  
+## Githubへの署名登録
+1. Visual Studioで［ツール］－［コマンドライン］－［開発者用 PowerShell］をクリックしてPowerShellを起動
 
 ```BAT
 cd '.\DrumMidiEditorApp\DrumMidiEditorApp (Package)\'
@@ -19,25 +14,23 @@ $pfx_cert = Get-Content '.\DrumMidiEditorApp (Package)_TemporaryKey.pfx' -Encodi
 [System.Convert]::ToBase64String($pfx_cert) | Out-File 'DrumMidiEditorApp (Package)_TemporaryKey.txt'
 ```
 
-2. Githubの [Settings] - [Secrets] - [Actions] の　[New repository secret]ボタンより下記２つの設定を登録  
+2. Githubの [Settings] - [Secrets] - [Actions] の　[New repository secret]ボタンより下記２つの設定を登録
 
-1個目  
-- Name：「Base64_Encoded_Pfx」  
-- Value：1で作成した「DrumMidiEditorApp (Package)_TemporaryKey.txt」の中身  
+1個目
+- Name：「Base64_Encoded_Pfx」
+- Value：1で作成した「DrumMidiEditorApp (Package)_TemporaryKey.txt」の中身
 
-２個目  
-- Name：「Pfx_Key」  
-- Value：署名のパスワード  
+２個目
+- Name：「Pfx_Key」
+- Value：署名のパスワード
 
+## Workflowの追加
+<img width="275" alt="image" src="https://user-images.githubusercontent.com/97685486/182817247-828b0966-806b-43a8-bbe0-a1b1c8845b32.png">
 
-## Workflowの追加  
+参考：WinUI 3 アプリの継続的インテグレーションをセットアップする
+https://docs.microsoft.com/ja-jp/windows/apps/package-and-deploy/ci-for-winui3?pivots=winui3-packaged-csharp
 
-<img width="275" alt="image" src="https://user-images.githubusercontent.com/97685486/182817247-828b0966-806b-43a8-bbe0-a1b1c8845b32.png">  
-
-参考：WinUI 3 アプリの継続的インテグレーションをセットアップする  
-https://docs.microsoft.com/ja-jp/windows/apps/package-and-deploy/ci-for-winui3?pivots=winui3-packaged-csharp  
-
-設定メモ  
+設定メモ
 ```yaml
     strategy:
       matrix:
@@ -53,9 +46,9 @@ https://docs.microsoft.com/ja-jp/windows/apps/package-and-deploy/ci-for-winui3?p
 
     # Install the .NET Core workload
     - name: Install .NET Core
-      uses: actions/setup-dotnet@v2
+      uses: actions/setup-dotnet@v3
       with:
-        dotnet-version: 6.0.x
+        dotnet-version: 8.0.x
 
     # Execute all unit tests in the solution
     # - name: Execute unit tests
@@ -74,4 +67,6 @@ https://docs.microsoft.com/ja-jp/windows/apps/package-and-deploy/ci-for-winui3?p
         Configuration: ${{ matrix.configuration }}
         Platform: ${{ matrix.platform }}
 ```
+
+
 
