@@ -8,13 +8,13 @@
 
 | メニュー | 概要 |
 | --- | --- |
-| File > New | 編集中の情報を破棄し、新しいデータを作成します |
-| File > Open | DMSファイルを開きます |
-| File > Save | 編集中のDMSファイルを上書きします |
-| File > SaveAs | 編集中のDMSファイルを別名で保存します |
-| File > Export > Midi | MIDIファイルを出力します |
-| File > Export > Video | シーケンスを動画として保存します。  Playerウィンドウの設定と [Config]-[Video] の設定を元に動画を作成します。（対応形式：MP4）|
-| File > Import | MIDIファイルを取込みます。 ※未サポート |
+| New | 編集中の情報を破棄し、新しいデータを作成します |
+| Open | DMSファイルを開きます |
+| Save | 編集中のDMSファイルを上書きします |
+| SaveAs | 編集中のDMSファイルを別名で保存します |
+| Export > Midi | MIDIファイルを出力します |
+| Export > Video | シーケンスを動画として保存します。  Playerウィンドウの設定と [Config]-[Video] の設定を元に動画を作成します。（対応形式：MP4）|
+| Import | MIDIファイルを取込みます。 ※未サポート |
 
 ### Ch選択
 
