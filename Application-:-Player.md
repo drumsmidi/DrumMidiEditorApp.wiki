@@ -22,8 +22,8 @@ Editで入力したノート情報のシーケンスを表示する機能です�
 
 現在、3種類作成しています。（Sequence以外は使い物になりません）
 
-| 種類 | 概要 | 表示イメージ |
-| --- | --- | --- |
-| Sequence | ノートを右から左へ または 上から下へ流す作り | <img width="359" alt="image" src="https://user-images.githubusercontent.com/97685486/184024285-772c87ce-20ac-41f3-9b77-4c3312f86b1a.png"> <img width="245" alt="image" src="https://user-images.githubusercontent.com/97685486/184024335-dd5aa54f-71f7-45d4-9743-955e42b9b0a1.png"> |
-| Simuration | ドラムを上から見たような構図の作り | <img width="479" alt="image" src="https://user-images.githubusercontent.com/97685486/184236317-336e53e9-2d6c-42ed-952f-1da6ab5ab350.png"> |
-| ScoreType2 | 譜面表示を目標とした作り | <img width="473" alt="image" src="https://github.com/user-attachments/assets/10267db4-4be3-4d44-9c79-a506fb33932c" /> <img width="439" alt="image" src="https://github.com/user-attachments/assets/dfff0cd1-41b0-4cc7-9b37-f90cde2ce142" /> |
+| 種類 | 概要 |
+| --- | --- |
+| Sequence | ノートを右から左へ または 上から下へ流す作り<br><img width="359" alt="image" src="https://user-images.githubusercontent.com/97685486/184024285-772c87ce-20ac-41f3-9b77-4c3312f86b1a.png"><br><img width="245" alt="image" src="https://user-images.githubusercontent.com/97685486/184024335-dd5aa54f-71f7-45d4-9743-955e42b9b0a1.png"> |
+| Simuration | ドラムを上から見たような構図の作り<br><img width="479" alt="image" src="https://user-images.githubusercontent.com/97685486/184236317-336e53e9-2d6c-42ed-952f-1da6ab5ab350.png"> |
+| ScoreType2 | 譜面表示を目標とした作り<br><img width="473" alt="image" src="https://github.com/user-attachments/assets/10267db4-4be3-4d44-9c79-a506fb33932c" /><br><img width="439" alt="image" src="https://github.com/user-attachments/assets/dfff0cd1-41b0-4cc7-9b37-f90cde2ce142" /> |
