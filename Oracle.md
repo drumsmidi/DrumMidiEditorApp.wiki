@@ -3,7 +3,7 @@
 ## 非パーティション表をパーティション表へ変換
 
 - パーティション化のキー項目は、NOT NULL 制約が必要。
-- データがある状態でパーティション化を実施すると時間がかかるので、データが空の状態でパーティション化してインポートした方がよい
+- データがある状態でパーティション化を実施すると時間がかかるので、データが空の状態でパーティション化してからデータをインポートした方がよい
 - ローカルインデックス、グローバルインデックスの違いは理解しておく
 
 LISTパーティション表
@@ -104,4 +104,49 @@ BEGIN
 
 END;
 /
+```
+
+## パーティション化確認
+
+```SQL
+-- DBAビューは、データベース内のすべてのパーティション表に関するパーティション化情報を表示します。
+SELECT * FROM SYS.DBA_PART_TABLES WHERE OWNER = '' ORDER BY OWNER, TABLE_NAME;
+
+-- 
+SELECT * FROM SYS.DBA_PART_TABLES WHERE OWNER = '' ORDER BY OWNER, TABLE_NAME;
+
+-- 
+SELECT * FROM SYS.DBA_PART_TABLES WHERE OWNER = '' ORDER BY OWNER, TABLE_NAME;
+
+-- 
+SELECT * FROM SYS.DBA_PART_TABLES WHERE OWNER = '' ORDER BY OWNER, TABLE_NAME;
+
+-- 
+SELECT * FROM SYS.DBA_PART_TABLES WHERE OWNER = '' ORDER BY OWNER, TABLE_NAME;
+
+-- 
+SELECT * FROM SYS.DBA_PART_TABLES WHERE OWNER = '' ORDER BY OWNER, TABLE_NAME;
+
+-- 
+SELECT * FROM SYS.DBA_PART_TABLES WHERE OWNER = '' ORDER BY OWNER, TABLE_NAME;
+
+-- 
+SELECT * FROM SYS.DBA_PART_TABLES WHERE OWNER = '' ORDER BY OWNER, TABLE_NAME;
+
+-- 表サブパーティションのヒストグラムに関するヒストグラム・データ（各ヒストグラムのエンドポイント）
+SELECT * FROM SYS.DBA_SUBPART_HISTOGRAMS WHERE OWNER = '' ORDER BY OWNER, TABLE_NAME, SUBPARTITION_NAME, COLUMN_NAME;
+
+-- パーティション索引のパーティション化情報
+SELECT * FROM SYS.DBA_PART_INDEXES WHERE OWNER = '' ORDER BY OWNER, TABLE_NAME, INDEX_NAME;
+
+-- 索引パーティションのパーティション・レベルのパーティション化情報、パーティションの記憶域パラメータ
+-- DBMS_STATSパッケージまたはANALYZE文により収集された統計情報
+SELECT * FROM SYS.DBA_IND_PARTITIONS WHERE INDEX_OWNER = '' ORDER BY INDEX_OWNER, INDEX_NAME, PARTITION_NAME;
+
+-- 索引サブパーティションのパーティション・レベルのパーティション化情報、パーティションの記憶域パラメータ
+-- DBMS_STATSパッケージまたはANALYZE文により収集された統計情報
+SELECT * FROM SYS.DBA_IND_SUBPARTITIONS WHERE INDEX_OWNER = '' ORDER BY INDEX_OWNER, INDEX_NAME, SUBPARTITION_NAME;
+
+-- 既存のサブパーティション・テンプレートの情報
+SELECT * FROM SYS.DBA_SUBPARTITION_TEMPLATES WHERE USER_NAME = '' ORDER BY USER_NAME, TABLE_NAME, SUBPARTITION_NAME;
 ```
