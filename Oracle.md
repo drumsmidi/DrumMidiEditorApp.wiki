@@ -1,5 +1,12 @@
 # パーティション
 
+## 非パーティション表をパーティション表へ変換
+
+- パーティション化のキー項目は、NOT NULL 制約が必要。
+- データがある状態でパーティション化を実施すると時間がかかるので、データが空の状態でパーティション化してインポートした方がよい
+- ローカルインデックス、グローバルインデックスの違いは理解しておく
+
+LISTパーティション表
 ```SQL
 SET SERVEROUTPUT ON
 DECLARE
@@ -83,7 +90,7 @@ BEGIN
                         'PARTITION BY LIST( ' || C_KEY || ' )' || C_CRLF ||
                         '(' || C_CRLF ||
                         '   PARTITION ' || REC_TBL.TBL_NM || '_A       VALUES (''A'')   TABLESPACE ' || REC_TBL.TBL_SPC_NM || C_CRLF ||
-                        '   PARTITION ' || REC_TBL.TBL_NM || '_B       VALUES (''B'')   TABLESPACE ' || REC_TBL.TBL_SPC_NM || C_CRLF ||
+                        ',  PARTITION ' || REC_TBL.TBL_NM || '_B       VALUES (''B'')   TABLESPACE ' || REC_TBL.TBL_SPC_NM || C_CRLF ||
                         ',  PARTITION ' || REC_TBL.TBL_NM || '_DEFAULT VALUES (DEFAULT) TABLESPACE ' || REC_TBL.TBL_SPC_NM || C_CRLF ||
                         ')'             || C_CRLF ||
                         WK_SQL_TEXT2    || C_CRLF ||
