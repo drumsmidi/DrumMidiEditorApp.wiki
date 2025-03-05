@@ -140,7 +140,7 @@ BEGIN
                 A.OWNER
             ,   A.INDEX_NAME
         )
-        LOOP;
+        LOOP
         
             IF TRIM( WK_SQL_TEXT2 ) IS NULL THEN
                 WK_SQL_TEXT2 := 'UPDATE INDEXES (' || C_CRLF ;
