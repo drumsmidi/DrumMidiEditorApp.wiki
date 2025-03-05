@@ -1,3 +1,86 @@
+# オブジェクト一覧
+
+```SQL
+spo D:\Object一覧.spo
+
+conn aaa/aaa@aaa
+
+SELECT
+    A.OWNER                                             "ユーザー"
+,   A.OBJECT_TYPE                                       "オブジェクトタイプ"
+,   A.OBJECT_NAME                                       "オブジェクト名"
+,   SUBSTRB( RTRIM( B.COMMENTS ),1, 80 )                "コメント"
+,   C.BYTES                                             "サイズ"
+,   C.TABLESPACE_NAME                                   "テーブルスペース"
+,   A.STATUS                                            "状態"
+,   TO_CHAR( A.CREATED,'YYYY/MM/DD HH24:MI:SS' )        "作成日付"
+,   TO_CHAR( A.LAST_DDL_TIME,'YYYY/MM/DD HH24:MI:SS' )  "更新日付"
+FROM
+    ALL_OBJECTS      A
+,   DBA_TAB_COMMENTS B
+,   DBA_SEGMENTS     C
+WHERE
+    A.OWNER                 IN ( '対象スキーマ－' )
+AND A.OBJECT_TYPE           IN ( 'VIEW','PROCEDURE','FUNCTION','PACKAGE BODY' )
+--AND   C.TABLESPACE_NAME   NOT IN( '' )
+AND A.OWNER                 = B.OWNER(+)
+AND A.OBJECT_TYPE           = B.TABLE_TYPE(+)
+AND A.OBJECT_NAME           = B.TABLE_NAME(+)
+AND A.OWNER                 = C.OWNER(+)
+AND A.OBJECT_TYPE           = C.SEGMENT_TYPE(+)
+AND A.OBJECT_NAME           = C.SEGMENT_NAME(+)
+ORDER BY
+    A.OWNER
+,   C.TABLESPACE_NAME
+,   A.OBJECT_TYPE
+,   A.OBJECT_NAME
+/
+
+spo off
+```
+
+# テーブルインデックス一覧
+
+```SQL
+-- テーブル・インデックス関連付け
+SELECT
+    A.OWNER                     "ユーザー"
+,   E.OBJECT_NAME               "テーブル名"
+,   A.OBJECT_NAME               "インデックス名"
+,   MAX( C.TABLESPACE_NAME )    "TBLテーブルスペース"
+,   MAX( F.TABLESPACE_NAME )    "IDXテーブルスペース"
+,   MAX( C.BYTES )              "サイズ"
+FROM
+    ALL_OBJECTS      A
+,   DBA_SEGMENTS     C
+,   DBA_IND_COLUMNS  D
+,   ALL_OBJECTS      E
+,   DBA_SEGMENTS     F
+WHERE
+    A.OWNER         IN ( '対象スキーマ－' )
+AND A.OBJECT_TYPE   = 'INDEX'
+AND A.OWNER         = C.OWNER(+)
+AND A.OBJECT_TYPE   = C.SEGMENT_TYPE(+)
+AND A.OBJECT_NAME   = C.SEGMENT_NAME(+)
+AND A.OWNER         = D.INDEX_OWNER(+)
+AND A.OBJECT_NAME   = D.INDEX_NAME(+)
+AND D.TABLE_OWNER   = E.OWNER(+)
+AND D.TABLE_NAME    = E.OBJECT_NAME(+)
+AND E.OBJECT_TYPE   = 'TABLE'
+AND E.OWNER         = F.OWNER(+)
+AND E.OBJECT_TYPE   = F.SEGMENT_TYPE(+)
+AND E.OBJECT_NAME   = F.SEGMENT_NAME(+)
+GROUP BY
+    A.OWNER
+,   E.OBJECT_NAME
+,   A.OBJECT_NAME
+ORDER BY
+    A.OWNER
+,   E.OBJECT_NAME
+,   A.OBJECT_NAME
+/
+```
+
 # パーティション
 
 ## 非パーティション表をパーティション表へ変換
