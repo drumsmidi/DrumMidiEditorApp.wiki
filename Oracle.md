@@ -1,0 +1,100 @@
+# パーティション
+
+```SQL
+SET SERVEROUTPUT ON
+DECLARE
+    WK_SQL_TEXT1    VARCHAR2(30000);
+    WK_SQL_TEXT2    VARCHAR2(30000);
+    C_KEY           VARCHAR2(30)    := 'パーティション化キー項目';
+    C_CRLF          VARCHAR2(2)     := CHR(10);
+--  C_CRLF          VARCHAR2(2)     := CHR(13) || CHR(10);
+BEGIN
+    FOR REC_TBL IN
+    (
+        SELECT
+            A.OWNER
+        ,   A.TABLE_NAME        "TBL_NM"
+        ,   A.TABLESPACE_NAME   "TBL_SPC_NM"
+        FROM
+            SYS.ALL_TABLES      A
+        ,   ( SELECT OWNER, TABLE_NAME FROM SYS.ALL_TAB_COLUMNS WHERE COLUMN_NAME = C_KEY GROUP BY OWNER, TABLE_NAME ) B
+        WHERE
+            A.OWNER                     IN ('対象スキーマ－')
+        AND A.TABLE_NAME                IN ('対象テーブル')
+        AND A.PARTITIONED               = 'NO'
+        AND A.OWNER                     = B.OWNER(+)
+        AND A.TABLE_NAME                = B.TABLE_NAME(+)
+        AND NVL2( B.OWNER, '〇', '■' ) = '〇'      -- パーティション化キーを含むテーブルを対象とする
+        ORDER BY
+            A.OWNER
+        ,   A.TABLE_NAME
+    )
+    LOOP
+        WK_SQL_TEXT2 := '';
+        
+        FOR REC_IDX IN
+        (
+            SELECT
+                A.INDEX_NAME            "IDX_NM"
+            ,   A.TABLESPACE_NAME       "IDX_SPC_NM"
+            ,   CASE WHEN B.INDEX_OWNER IS NOT NULL THEN 'LOCAL' THEN 'GLOBAL' END "IDX_TYPE"
+            FROM
+                SYS.ALL_INDEXES     A
+            ,   ( SELECT INDEX_OWNER, INDEX_NAME FROM SYS.ALL_IND_COLUMNS WHERE COLUMN_NAME = C_KEY GROUP BY INDEX_OWNER, INDEX_NAME ) B
+            WHERE
+                A.OWNER         = REC_TBL.OWNER
+            AND A.TABLE_NAME    = REC_TBL.TBL_NM
+            AND A.OWNER         = B.INDEX_OWNER(+)
+            AND A.INDEX_NAME    = B.INDEX_NAME(+)
+            ORDER BY
+                A.OWNER
+            ,   A.INDEX_NAME
+        )
+        LOOP;
+        
+            IF TRIM( WK_SQL_TEXT2 ) IS NULL THEN
+                WK_SQL_TEXT2 := 'UPDATE INDEXES (' || C_CRLF ;
+            END IF;
+        
+            -- LOCALインデックス
+            IF REC_IDX.IDX_TYPE = 'LOCAL' THEN
+            
+                WK_SQL_TEXT2 := WK_SQL_TEXT2 || '   ' || REC_IDX.IDX_NM || ' ' || REC_IDX.IDX_TYPE || C_CRLF ||
+                                '(' || C_CRLF ||
+                                '   PARTITION ' || REC_TBL.TBL_NM || '_A       TABLESPACE ' || REC_IDX.IDX_SPC_NM || C_CRLF ||
+                                ',  PARTITION ' || REC_TBL.TBL_NM || '_B       TABLESPACE ' || REC_IDX.IDX_SPC_NM || C_CRLF ||
+                                ',  PARTITION ' || REC_TBL.TBL_NM || '_DEFAULT TABLESPACE ' || REC_IDX.IDX_SPC_NM || C_CRLF ||
+                                '),' || C_CRLF ;
+            
+            -- GLOBALインデックス
+            ELSE
+                WK_SQL_TEXT2 := WK_SQL_TEXT2 || '   ' || REC_IDX.IDX_NM || ' ' || REC_IDX.IDX_TYPE || ' TABLESPACE ' || REC_IDX.IDX_SPC_NM || ',' || C_CRLF ;
+            END IF;
+        
+        END LOOP;
+        
+        -- 末尾のカンマ＋改行を')'に置換
+        IF LENGTHB( WK_SQL_TEXT2 ) > 0 THEN
+            WK_SQL_TEXT2 := SUBSTRB( WK_SQL_TEXT2, 1, LENGTHB( WK_SQL_TEXT2 ) - LENGTHB( ',' || C_CRLF ) ) || C_CRLF || ')' ;
+        END IF;
+        
+        -- パーティション表への変更ALTER文作成
+        WK_SQL_TEXT1 := 'ALTER TABLE ' || REC_TBL.TBL_NM || ' MODIFY' || C_CRLF ||
+                        'PARTITION BY LIST( ' || C_KEY || ' )' || C_CRLF ||
+                        '(' || C_CRLF ||
+                        '   PARTITION ' || REC_TBL.TBL_NM || '_A       VALUES (''A'')   TABLESPACE ' || REC_TBL.TBL_SPC_NM || C_CRLF ||
+                        '   PARTITION ' || REC_TBL.TBL_NM || '_B       VALUES (''B'')   TABLESPACE ' || REC_TBL.TBL_SPC_NM || C_CRLF ||
+                        ',  PARTITION ' || REC_TBL.TBL_NM || '_DEFAULT VALUES (DEFAULT) TABLESPACE ' || REC_TBL.TBL_SPC_NM || C_CRLF ||
+                        ')'             || C_CRLF ||
+                        WK_SQL_TEXT2    || C_CRLF ||
+                        'ONLINE'        || C_CRLF ||
+                        '/'             || C_CRLF ;
+        
+        -- SQL分出力
+        DBMS_OUTPUT.PUT_LINE( WK_SQL_TEXT1 || C_CRLF || C_CRLF );
+        
+    END LOOP;
+
+END;
+/
+```
