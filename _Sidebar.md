@@ -17,4 +17,5 @@
 - [Page. Player](./Application-:-Player)  
 
 # memo
-- [その他メモ](./Linux)  
+- [Linux](./Linux)  
+- [Oracle](./Oracle)  
