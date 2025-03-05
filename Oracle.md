@@ -137,11 +137,7 @@ FROM
 ORDER BY
         "MAX_RATE(%)" DESC
 /
-```
 
-## 表領域の圧縮
-
-```SQL
 -- 表領域のブロックチェック
 SELECT
     E.SEGMENT_NAME
@@ -161,7 +157,6 @@ ORDER BY
     E.BLOCK_ID DESC
 /
 ```
-
 
 ## テーブルスペース圧縮 ONLINE状態で実行可能（効果：低）
 
