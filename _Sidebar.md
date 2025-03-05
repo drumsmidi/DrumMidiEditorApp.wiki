@@ -16,6 +16,6 @@
 - [Page. Score](./Application-:-Score)  
 - [Page. Player](./Application-:-Player)  
 
-# memo
+# 技術メモ
 - [Linux](./Linux)  
 - [Oracle](./Oracle)  
