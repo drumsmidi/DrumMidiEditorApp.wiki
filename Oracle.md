@@ -361,23 +361,23 @@ NEXT SYSDATE + 1 / 24 / 60 * 20
 
 -- マテビュー設定チェック
 DECLARE
-msg_array SYS.ExplainMVArrayType;
+        msg_array SYS.ExplainMVArrayType;
 BEGIN
-DBMS_MVIEW.EXPLAIN_MVIEW( 'マテビュー名', msg_array );
-DBMS_OUTPUT.ENABLE;
+        DBMS_MVIEW.EXPLAIN_MVIEW( 'マテビュー名', msg_array );
+        DBMS_OUTPUT.ENABLE;
 
-FOR IDX IN 1..msg_array.COUNT LOOP
+        FOR IDX IN 1..msg_array.COUNT LOOP
 
-DBMS_OUTPUT.PUT_LINE
-(
-msg_array( IDX ).capability_name     || ' ' ||
-msg_array( IDX ).possible     || ' ' ||
-msg_array( IDX ).related_num     || ' ' ||
-msg_array( IDX ).related_text     || ' ' ||
-msg_array( IDX ).msgno     || ' ' ||
-msg_array( IDX ).msgtxt
-);
-END LOOP;
+                DBMS_OUTPUT.PUT_LINE
+                (
+                        msg_array( IDX ).capability_name  || ' ' ||
+                        msg_array( IDX ).possible         || ' ' ||
+                        msg_array( IDX ).related_num      || ' ' ||
+                        msg_array( IDX ).related_text     || ' ' ||
+                        msg_array( IDX ).msgno            || ' ' ||
+                        msg_array( IDX ).msgtxt
+                );
+        END LOOP;
 END;
 /
 ```
