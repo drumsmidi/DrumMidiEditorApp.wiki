@@ -343,6 +343,21 @@ END;
 ```
 
 
+```SQL
+-- リフレッシュグループ手動リフレッシュ
+BEGIN
+DBMS_REFRESH.REFRESH( NAME => 'リフレッシュグループ' );
+END;
+/
+
+-- マテビュー手動リフレッシュ (f:高速、c:完全)
+BEGIN
+DBMS_MVIEW.REFRESH( LIST => 'マテビュー', METHOD => 'f' );
+END;
+/
+
+```
+
 # パーティション
 
 ## 非パーティション表をパーティション表へ変換
