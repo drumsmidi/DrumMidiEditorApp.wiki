@@ -16,7 +16,7 @@
 - [Page. Score](./Application-:-Score)  
 - [Page. Player](./Application-:-Player)  
 
-# 技術メモ
+# メモ
 - [Azure](./Azure)  
 - [Linux](./Linux)  
 - [Oracle](./Oracle)  
