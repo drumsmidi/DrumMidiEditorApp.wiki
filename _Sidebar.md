@@ -17,5 +17,6 @@
 - [Page. Player](./Application-:-Player)  
 
 # 技術メモ
+- [Azure](./Azure)  
 - [Linux](./Linux)  
 - [Oracle](./Oracle)  
