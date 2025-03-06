@@ -1,3 +1,16 @@
+# AppService疎通確認
+
+```Shell
+apk update
+apk add tcptraceroute
+cd /usr/bin
+wget http://www.vdberg.org/~richard/tcpping
+chmod 755 tcpping
+apk add bc
+
+tcpping [IP] [Port]
+```
+
 # RunbookのPowerShellによるAppService起動・停止サンプル
 
 ## 起動
