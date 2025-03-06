@@ -293,6 +293,14 @@ ORDER BY
 
 ## マテビューログテーブル作成
 
+マテビューログを作成すると下記３オブジェクトが生成される。
+（設定によっては作成されないオブジェクトもあり）
+
+| MLOG$_[テーブル名] | TABLE | 差分格納テーブル |
+| I_MLOG$_[テーブル名] | INDEX | MLOG$_[テーブル名] テーブルに対するインデックス |
+| RUPD$_[テーブル名] | GLOBAL TEMPORARY TABLE | 差分格納一時テーブル |
+
+
 ```SQL
 CREATE MATERIALIZED VIEW LOG ON [テーブル]
 TABLESPACE [表領域]
@@ -342,6 +350,11 @@ END;
 /
 ```
 
+下記４項目の設定を確認
+- REFRESH_FAST
+- REFRESH_FAST_AFTER_INSERT
+- REFRESH_FAST_AFTER_ONETAB_DML
+- REFRESH_FAST_AFTER_ANY_DML
 
 ```SQL
 -- リフレッシュグループ手動リフレッシュ
