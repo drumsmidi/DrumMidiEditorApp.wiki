@@ -2,8 +2,6 @@
 
 ## 別サーバーへのファイル移行
 
-- 空のディレクトリは移行されないので、ディレクトリの補完が必要
-
 ```SHELL
 # 圧縮
 find -L /path -type f -not \( -path '*.xml' \) -print0 | tar czvfhp data.tar.gzip -T - --null
@@ -12,3 +10,18 @@ find -L /path -type f -not \( -path '*.xml' \) -print0 | tar czvfhp data.tar.gzi
 cd /
 tar xfvzk data.tar.gzip
 ```
+
+> 空のディレクトリは移行されないので、ディレクトリの補完が必要
+
+### tar オプション
+
+| オプション | 説明 |
+| --- | --- |
+| c | アーカイブを作成 |
+| z | gzip形式 |
+| v | 処理中のファイル名を表示 |
+| f | アーカイブファイル名指定 |
+| h | なんでつけたんだっけ？ |
+| p | パーミッションを保持 |
+| x | アーカイブを展開 |
+| k | 展開時に既存のファイルを上書きしない |
