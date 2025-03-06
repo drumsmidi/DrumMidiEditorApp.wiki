@@ -296,12 +296,18 @@ ORDER BY
 マテビューログを作成すると下記３オブジェクトが生成される。
 （設定によっては作成されないオブジェクトもあり）
 
+| オブジェクト名 | タイプ | 説明 |
+| --- | --- | --- |
 | MLOG$_[テーブル名] | TABLE | 差分格納テーブル |
 | I_MLOG$_[テーブル名] | INDEX | MLOG$_[テーブル名] テーブルに対するインデックス |
 | RUPD$_[テーブル名] | GLOBAL TEMPORARY TABLE | 差分格納一時テーブル |
 
 
 ```SQL
+-- マテビューログテーブル削除
+DROP MATERIALIZED VIEW LOG ON [テーブル]
+
+-- マテビューログテーブル作成
 CREATE MATERIALIZED VIEW LOG ON [テーブル]
 TABLESPACE [表領域]
 NOLOGGING
@@ -312,6 +318,15 @@ WITH ROWID SEQUENCE
 )
 INCLUDING NEW VALUES
 PURGE REPEAT INTERVAL '7' DAY
+/
+
+-- インデックスの表領域を移動
+ALTER INDEX I_MLOG$_[テーブル名] REBUILD TABLESPACE [表領域]
+/
+
+-- マテビューログテーブル一覧
+SELECT * FROM SYS.ALL_MVIEW_LOGS ORDER BY LOG_OWNER, MASTER
+/
 ```
 
 - 集計関数を使用していない場合 
@@ -328,6 +343,23 @@ INCLUDING NEW VALUES
 
 
 ```SQL
+-- マテビュー一覧
+SELECT * FROM SYS.ALL_MVIEWS ORDER BY OWNER, MVIEW_NAME
+/
+
+-- リフレッシュ設定変更：リフレッシュグループを使用する場合
+ALTER MATERIALIZED VIEW [マテビュー]
+REFRESH FAST ON DEMAND
+/
+
+-- リフレッシュ設定変更：リフレッシュグループを使用しない場合
+ALTER MATERIALIZED VIEW [マテビュー]
+REFRESH FAST
+START WITH ROUND(SYSDATE) + 11/24
+NEXT SYSDATE + 1 / 24 / 60 * 20
+/
+
+-- マテビュー設定チェック
 DECLARE
 msg_array SYS.ExplainMVArrayType;
 BEGIN
@@ -357,6 +389,46 @@ END;
 - REFRESH_FAST_AFTER_ANY_DML
 
 ```SQL
+-- リフレッシュグループ一覧
+SELECT * FROM SYS.ALL_REFRESH ORDER BY ROWNER, RNAME
+/
+-- リフレッシュグループ内のオブジェクト一覧
+SELECT * FROM SYS.ALL_REFRESH_CHILDREN ORDER BY OWNER, NAME
+/
+-- インスタンス内で現在実行中のジョブ
+SELECT * FROM DBA_JOBS_RUNNING
+/
+
+-- リフレッシュグループ削除
+BEGIN
+DBMS_REFRESH.DESTROY( NAME => 'リフレッシュグループ' );
+END;
+/
+
+-- リフレッシュグループ作成
+BEGIN
+DBMS_REFRESH.MAKE
+( 
+    NAME      => 'リフレッシュグループ' 
+,   LIST      => 'マテビューの名前をカンマ区切りで指定'
+,   NEXT_DATE => TO_DATE( '202501010101' 'YYYYMMDDHH24MI' )
+,   INTERVAL  => 'SYSDATE + 1 / 24 / 60 * 20'
+);
+END;
+/
+
+-- リフレッシュ間隔の設定変更
+BEGIN
+DBMS_REFRESH.CHANGE
+( 
+    NAME      => 'リフレッシュグループ' 
+,   NEXT_DATE => TO_DATE( '202501010101' 'YYYYMMDDHH24MI' )
+,   INTERVAL  => 'SYSDATE + 1 / 24 / 60 * 20'
+);
+END;
+/
+
+
 -- リフレッシュグループ手動リフレッシュ
 BEGIN
 DBMS_REFRESH.REFRESH( NAME => 'リフレッシュグループ' );
