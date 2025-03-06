@@ -289,6 +289,59 @@ ORDER BY
 ,   PARTITION_NAME
 /
 ```
+# マテビュー
+
+## マテビューログテーブル作成
+
+```SQL
+CREATE MATERIALIZED VIEW LOG ON [テーブル]
+TABLESPACE [表領域]
+NOLOGGING
+WITH ROWID SEQUENCE
+(
+  [項目]
+, [項目]
+)
+INCLUDING NEW VALUES
+PURGE REPEAT INTERVAL '7' DAY
+```
+
+- 集計関数を使用していない場合 
+WITH PRIMARY KEY ROWID
+
+- 集計関数を使用している場合（UPDATEでリフレッシュが必要な場合も対象） 
+WITH ROWID, SEQUENCE (項目)
+INCLUDING NEW VALUES
+マテビュー内で参照している項目をすべて追加。但し、PRIMARY KEYの項目は追加不要（追加するとエラーになる）
+
+## マテビュー
+
+- 内部結合、外部結合の書き方は、ORACLE独自の書き方で記述しないとマテビュー化できない
+
+
+```SQL
+DECLARE
+msg_array SYS.ExplainMVArrayType;
+BEGIN
+DBMS_MVIEW.EXPLAIN_MVIEW( 'マテビュー名', msg_array );
+DBMS_OUTPUT.ENABLE;
+
+FOR IDX IN 1..msg_array.COUNT LOOP
+
+DBMS_OUTPUT.PUT_LINE
+(
+msg_array( IDX ).capability_name     || ' ' ||
+msg_array( IDX ).possible     || ' ' ||
+msg_array( IDX ).related_num     || ' ' ||
+msg_array( IDX ).related_text     || ' ' ||
+msg_array( IDX ).msgno     || ' ' ||
+msg_array( IDX ).msgtxt
+);
+END LOOP;
+END;
+/
+```
+
 
 # パーティション
 
