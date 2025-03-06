@@ -340,9 +340,12 @@ ALTER TABLESPACE TS_TBL RENAME DATAFILE 'F:\APP\ORADATA\DBNAME\TS_TBL.ORA' TO 'E
 
  -- 表領域をオンラインにする
 ALTER TABLESPACE TS_TBL ONLINE;
-圧縮表の作成
+```
+
+## 圧縮表の作成
 ディスク容量が圧迫してきたら検討
 
+```SQL
 -- テーブルスペースをデフォルトで圧縮表とする
 -- （うろ覚えだが、テーブルスペースに対しては設定出来なかったかも）
 CREATE TABLESPACE <表領域名>
@@ -391,6 +394,7 @@ ORDER BY
 ,   PARTITION_NAME
 /
 ```
+
 # マテビュー
 
 ## マテビューログテーブル作成
