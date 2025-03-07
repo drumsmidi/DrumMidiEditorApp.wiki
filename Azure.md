@@ -163,6 +163,10 @@ openssl pkcs8 -topk8 -inform pem -nocrypt -in server.key -outform pem -out sp.pe
 | onelogin.saml2.sp.privatekey | 秘密鍵.sp.pemの情報 | 
 
 
+検証用にIDPサーバーとして使用可能なサイト  
+https://fujifish.github.io/samling/samling.html  
+
+
 # AppService疎通確認
 
 ## App Service on Linux
