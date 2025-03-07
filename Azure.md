@@ -1,3 +1,46 @@
+# SAML認証
+
+## 概要
+
+認証認可の流れ
+> SP:アプリ、IDP:認証サーバー
+1. ブラウザ⇒SP：Webアクセス
+2. SP⇒ブラウザ：認証要求のリダイレクト指示
+3. ブラウザ⇒IDP：フェデレーション認証
+4. IDP⇒認証サービス：認証
+5. 認証サービス⇒：アサーションの署名と発行
+6. IDP⇒ブラウザ：アサーションの発行
+7. ブラウザ⇒SP：アサーションの連携
+8. SP⇒ブラウザ：認可後、画面表示
+
+
+
+
+App Service上でのSAML認証実装は、オープンソースで提供されているSAML Toolkit for JavaをWebプロジェクトに組み込んで実装する。
+
+- Java Cryptography Extension (JCE) のダウンロード
+　　JDK8を使用してコンパイルする場合、「/[JAVA_HOME]/jre/lib/security」上の「local_policy.jar」「US_export_policy.jar」の置き換えが必要
+
+- SAML Toolkit for Java のダウンロード
+
+- Eclipseなどで、core, toolkitプロジェクトを読み込み
+　　[ファイル]-[インポート]メニューより、「Maven：既存のMavenプロジェクト」を選択し上記2つのプロジェクトを開く
+
+- 依存するJARファイルをダウンロード
+　　既存のWebプロジェクトで使用しているJARライブラリとバッティングする可能性があるので
+　　作成するJAR内に依存するライブラリをリロケーションしてない方した方がいい
+
+- java-saml, java-saml-core プロジェクトからJARファイルを発行する
+
+- 作成したJARファイルをWebプロジェクトのライブラリへ追加する
+
+- OpenSSL を使用してSP自己署名証明書を発行する
+
+- Webプロジェクトへの実装は、sampleプロジェクト内にある jspファイルを使用して実装する
+
+
+
+
 # AppService疎通確認
 
 ## App Service on Linux
@@ -126,29 +169,4 @@ if ($returnCode -eq 0) {
 
 exit $returnCode
 ```
-
-# SAML認証
-
-App Service上でのSAML認証実装は、オープンソースで提供されているSAML Toolkit for JavaをWebプロジェクトに組み込んで実装する。
-
-- Java Cryptography Extension (JCE) のダウンロード
-　　JDK8を使用してコンパイルする場合、「/[JAVA_HOME]/jre/lib/security」上の「local_policy.jar」「US_export_policy.jar」の置き換えが必要
-
-- SAML Toolkit for Java のダウンロード
-
-- Eclipseなどで、core, toolkitプロジェクトを読み込み
-　　[ファイル]-[インポート]メニューより、「Maven：既存のMavenプロジェクト」を選択し上記2つのプロジェクトを開く
-
-- 依存するJARファイルをダウンロード
-　　既存のWebプロジェクトで使用しているJARライブラリとバッティングする可能性があるので
-　　作成するJAR内に依存するライブラリをリロケーションしてない方した方がいい
-
-- java-saml, java-saml-core プロジェクトからJARファイルを発行する
-
-- 作成したJARファイルをWebプロジェクトのライブラリへ追加する
-
-- OpenSSL を使用してSP自己署名証明書を発行する
-
-- Webプロジェクトへの実装は、sampleプロジェクト内にある jspファイルを使用して実装する
-
 
