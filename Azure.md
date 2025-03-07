@@ -115,7 +115,19 @@ openssl pkcs8 -topk8 -inform pem -nocrypt -in server.key -outform pem -out sp.pe
 | metadata.jsp | IDPへ公開するメタ情報照会ページ | 〇 | 
 | onelogin.saml.properties | SAML設定ファイル | 〇 | 
 
+- onelogin.saml.properties
 
+| プロパティ | 設定 |
+| --- | --- |
+| onelogin.saml2.idp.entityid | Issuer URL.IDPの情報 | 
+| onelogin.saml2.idp.single_sign_on_service.url | SAML 2.0 Endpoint(HTTP).IDP認証URL | 
+| onelogin.saml2.idp.single_sign_logout_service.url | SLO Endpoint(HTTP).必要に応じて設定 | 
+| onelogin.saml2.idp.x509cert | X.509 Certificate | 
+| onelogin.saml2.sp.entityid | Audience.metadata.jspのURLを指定 | 
+| onelogin.saml2.sp.assertion_consumer_service.url | ACS (Consumer) URL Recipient.acs.jspのURLを指定 | 
+| onelogin.saml2.sp.single_logout_service.url | Single Logout URL.必要に応じて設定 | 
+| onelogin.saml2.sp.x509cert | X.509 Certificate.server.crtの情報 | 
+| onelogin.saml2.sp.privatekey | 秘密鍵.sp.pemの情報 | 
 
 
 # AppService疎通確認
