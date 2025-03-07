@@ -1,8 +1,7 @@
 # SAML認証
 
-## 概要
+## 認証認可の流れ
 
-認証認可の流れ
 > SP:アプリ、IDP:認証サーバー
 1. ブラウザ⇒SP：Webアクセス
 2. SP⇒ブラウザ：認証要求のリダイレクト指示
@@ -13,22 +12,46 @@
 7. ブラウザ⇒SP：アサーションの連携
 8. SP⇒ブラウザ：認可後、画面表示
 
+## Azure上での実装
 
+App Service上でのSAML認証実装は、Azureの標準機能ではサポートされていないので
+オープンソースで提供されているSAML Toolkit for JavaをWebプロジェクトに組み込んで実装する。
 
-
-App Service上でのSAML認証実装は、オープンソースで提供されているSAML Toolkit for JavaをWebプロジェクトに組み込んで実装する。
+### SAML Toolkit for JAVA のビルド
 
 - Java Cryptography Extension (JCE) のダウンロード
-　　JDK8を使用してコンパイルする場合、「/[JAVA_HOME]/jre/lib/security」上の「local_policy.jar」「US_export_policy.jar」の置き換えが必要
+
+JDK8を使用してコンパイルする場合に必要。  
+「/[JAVA_HOME]/jre/lib/security」上の「local_policy.jar」「US_export_policy.jar」の置き換えが必要
 
 - SAML Toolkit for Java のダウンロード
 
+https://jar-download.com/artifacts/com.onelogin/java-saml など
+
+| JAR | 使用 | 参考 |
+| --- | --- | --- |
+| java-saml-x.x.x.jar | ✕ | 自前で作成 |
+| java-saml-core-x.x.x.jar | ✕ | 自前で作成 |
+| commons-codec-x.x.jar | 〇 | org.apache.commons.codec |
+| commons-lang3-x.x.jar | 〇 | org.apache.commons.lang3 |
+| jakarta.activation-api-x.x.x.jar | 〇 | javax.activation |
+| jakarta.xml.bind-api-x.x.x.jar | 〇 | javax.xml.bind |
+| joda-time-x.x.x.jar | 〇 | org.joda.time |
+| slf4j-api-x.x.x.jar | 〇 | org.slf4j |
+| stax2-api-x.x.jar | 〇 | org.codehaus.stax2 |
+| woodstox-core-x.x.x.jar | 〇 | com.ctc.wstx |
+| xmlsec-x.x.x.jar | 〇 | org.apache.jcp.xml.dsig.internal, org.apache.xml.security |
+
+
+
 - Eclipseなどで、core, toolkitプロジェクトを読み込み
+
 　　[ファイル]-[インポート]メニューより、「Maven：既存のMavenプロジェクト」を選択し上記2つのプロジェクトを開く
 
 - 依存するJARファイルをダウンロード
-　　既存のWebプロジェクトで使用しているJARライブラリとバッティングする可能性があるので
-　　作成するJAR内に依存するライブラリをリロケーションしてない方した方がいい
+
+　　既存のWebプロジェクトで使用しているJARライブラリとバッティングする可能性があるので  
+　　作成するJAR内に依存するライブラリをリロケーションしておいた方がいい
 
 - java-saml, java-saml-core プロジェクトからJARファイルを発行する
 
