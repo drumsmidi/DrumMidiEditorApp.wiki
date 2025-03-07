@@ -21,12 +21,23 @@ App Service上でのSAML認証実装は、Azureの標準機能ではサポート
 
 - Java Cryptography Extension (JCE) のダウンロード
 
-JDK8を使用してコンパイルする場合に必要。  
-「/[JAVA_HOME]/jre/lib/security」上の「local_policy.jar」「US_export_policy.jar」の置き換えが必要
+　　JDK8を使用してコンパイルする場合に必要。  
+　　「/[JAVA_HOME]/jre/lib/security」上の「local_policy.jar」「US_export_policy.jar」の置き換えが必要
 
 - SAML Toolkit for Java のダウンロード
 
-https://jar-download.com/artifacts/com.onelogin/java-saml など
+　　https://github.com/SAML-Toolkits/java-saml?tab=readme-ov-file
+
+- Eclipseなどで、core, toolkitプロジェクトを読み込み
+
+　　[ファイル]-[インポート]メニューより、「Maven：既存のMavenプロジェクト」を選択し上記2つのプロジェクトを開く
+
+- 依存するJARファイルをダウンロード
+
+　　既存のWebプロジェクトで使用しているJARライブラリとバッティングする可能性があるので  
+　　作成するJAR内に依存するライブラリをリロケーションしておいた方がいい
+
+　　https://jar-download.com/artifacts/com.onelogin/java-saml など
 
 | JAR | 使用 | 参考 |
 | --- | --- | --- |
@@ -41,17 +52,6 @@ https://jar-download.com/artifacts/com.onelogin/java-saml など
 | stax2-api-x.x.jar | 〇 | org.codehaus.stax2 |
 | woodstox-core-x.x.x.jar | 〇 | com.ctc.wstx |
 | xmlsec-x.x.x.jar | 〇 | org.apache.jcp.xml.dsig.internal, org.apache.xml.security |
-
-
-
-- Eclipseなどで、core, toolkitプロジェクトを読み込み
-
-　　[ファイル]-[インポート]メニューより、「Maven：既存のMavenプロジェクト」を選択し上記2つのプロジェクトを開く
-
-- 依存するJARファイルをダウンロード
-
-　　既存のWebプロジェクトで使用しているJARライブラリとバッティングする可能性があるので  
-　　作成するJAR内に依存するライブラリをリロケーションしておいた方がいい
 
 - java-saml, java-saml-core プロジェクトからJARファイルを発行する
 
