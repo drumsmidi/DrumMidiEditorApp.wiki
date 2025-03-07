@@ -21,6 +21,7 @@ App Service上でのSAML認証実装は、Azureの標準機能ではサポート
 
 - Java Cryptography Extension (JCE) のダウンロード
 
+　　https://www.oracle.com/jp/java/technologies/javase-jce8-downloads.html  
 　　JDK8を使用してコンパイルする場合に必要。  
 　　「/[JAVA_HOME]/jre/lib/security」上の「local_policy.jar」「US_export_policy.jar」の置き換えが必要
 
@@ -57,6 +58,38 @@ App Service上でのSAML認証実装は、Azureの標準機能ではサポート
 
 　　「pom.xml」を右クリックし、[実行]-[Marven clean]、[実行]-[Marven Install]の順番で実行  
 　　「target」フォルダ配下にJARファイルが出力される
+
+詳細な設定は調べる
+pom.xml メモ
+```XML
+<build>
+  <plugins>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-shade-plugin</artifactId>
+    <version>3.2.4</version>
+    <executions>
+      <phase>package</phase>
+      <goals>
+        <goal>shade</goal>
+      </goals>
+      <configuration>
+        <promoteTransitiveDependencies>true</promoteTransitiveDependencies>
+        <artifactSet>
+          <incluedes>
+            <include>org.apache.commons:commons-lang3</include>
+          </incluedes>
+        </artifactSet>
+        <relocations>
+          <relocation>
+            <pattern>org.apache.commons.lang3</pattern>
+            <shadedPattern>java-saml-core.shaded.org.apache.commons.lang3</shadedPattern>
+          </relocation>
+        </relocationgs>
+      </configuration>
+    </executions>
+  </plugins>
+</build>
+```
 
 - 作成したJARファイルをWebプロジェクトのライブラリへ追加する
 
