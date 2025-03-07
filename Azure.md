@@ -101,7 +101,19 @@ openssl pkcs8 -topk8 -inform pem -nocrypt -in server.key -outform pem -out sp.pe
 | onelogin.saml2.sp.privatekey | sp.pemの情報 | 
 
 
-- Webプロジェクトへの実装は、sampleプロジェクト内にある jspファイルを使用して実装する
+## Web実装
+
+- Webプロジェクトへの実装は、sampleプロジェクト内にあるファイルを使用して実装する
+
+| ファイル | プロパティ | 実装 |
+| --- | --- | --- |
+| dologin.jsp | IDP認証画面へのリダイレクト | 〇 | 
+| dologout.jsp | SSOログアウト | ✕ | 
+| acs.jsp | IDP認証後にリダイレクトするページ。ここでセッションなどにアサーション情報を設定し、SPログイン処理へリダイレクト | 〇 | 
+| attrs.jsp | SAMLレスポンス情報の照会用 | ✕ | 
+| sls.jsp | SP側のログアウト | ✕ | 
+| metadata.jsp | IDPへ公開するメタ情報照会ページ | 〇 | 
+| onelogin.saml.properties | SAML設定ファイル | 〇 | 
 
 
 
