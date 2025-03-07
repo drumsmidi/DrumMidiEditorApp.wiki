@@ -55,9 +55,51 @@ App Service上でのSAML認証実装は、Azureの標準機能ではサポート
 
 - java-saml, java-saml-core プロジェクトからJARファイルを発行する
 
+　　「pom.xml」を右クリックし、[実行]-[Marven clean]、[実行]-[Marven Install]の順番で実行  
+　　「target」フォルダ配下にJARファイルが出力される
+
 - 作成したJARファイルをWebプロジェクトのライブラリへ追加する
 
+## SP自己署名証明書を発行
+
 - OpenSSL を使用してSP自己署名証明書を発行する
+
+```BAT
+REM 秘密鍵の作成
+openssl genrsa 4096 > server.key
+
+REM CSRの作成
+openssl req -new -key server.key > server.csr
+
+REM SP証明書の作成
+openssl x509 -req -days 3650 -signkey server.key < server.csr > server.crt
+
+REM 秘密鍵の変換（oneloginは、PKCS#8を採用しているそう。変換したsp.pemを秘密鍵として扱う）
+openssl pkcs8 -topk8 -inform pem -nocrypt -in server.key -outform pem -out sp.pem
+```
+
+| 説明 | ファイル |
+| --- | --- |
+| 秘密鍵(PKCS#1) | server.key |
+| CSR | server.csr |
+| SP証明書 | server.crt |
+| 秘密鍵(PKCS#8) | sp.pem |
+
+- SSL証明書の確認
+
+　　CSRのファイルをテキストで開き、SSL証明書の内容確認サイトなどで中身を確認する  
+　　https://tech-unlimited.com/parsecrt.html
+
+- SP証明書と秘密鍵(PKCS#8)の単一行の文字列変換
+
+　　https://www.samltool.com/format_x509cert.php  
+　　一番下の「X.509 cert in string format」の情報をコピーし、SAML構成プロパティ(onelogin.saml.properties)に設定する  
+
+| プロパティ | 設定 |
+| --- | --- |
+| onelogin.saml2.sp.x509cert | server.crtの情報 | 
+| onelogin.saml2.sp.privatekey | sp.pemの情報 | 
+
 
 - Webプロジェクトへの実装は、sampleプロジェクト内にある jspファイルを使用して実装する
 
