@@ -8,6 +8,14 @@ WEBSITE_ADD_SITENAME_BINDINGS_IN_APPHOST_CONFIG = 1
 WEBSITE_PROACTIVE_AUTOHEAL_ENABLED = false
 CATALINA_OPTS =
 CATALINA_BASE = /home/tomcat
+```
+
+### ロケール
+
+App Serviceは、初期設定が「en-US」なので「ja-JP」設定に変更する。  
+優先順：LANGUAGE > LC_ALL > LC_xxx > LANG
+
+```
 LANG = ja_JP.UTF-8
 LANGUAGE = 
 LC_ADDRESS = ja_JP.UTF-8
@@ -22,8 +30,8 @@ LC_NAME = ja_JP.UTF-8
 LC_PAPER = ja_JP.UTF-8
 LC_TELEPHONE = ja_JP.UTF-8
 LC_TIME = ja_JP.UTF-8
-
 ```
+
 
 # SAML認証
 
