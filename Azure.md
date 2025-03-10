@@ -32,8 +32,11 @@ LC_TELEPHONE = ja_JP.UTF-8
 LC_TIME = ja_JP.UTF-8
 ```
 
+# File Manager
 
-
+[開発ツール]-[高度なツール]より、[移動→]をクリック  
+URLの末尾に「/newui」を指定してアクセスすると File Managerが使用できる  
+サイズが大きいファイルはアップロードできないので、[デプロイメント]-[デプロイセンター]メニューの「FTPS 資格情報」を使用した方がいい
 
 # AppService疎通確認
 
