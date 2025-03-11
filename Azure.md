@@ -1,18 +1,7 @@
 # App Service
 
-## メモ
+## Azure CLIコマンド
 
-### WARファイルのデプロイ
-
-- AzureCLIからデプロイした場合、/api/publish APIでのデプロイ処理となる  
-　デプロイを実施すると「/home/site/wwwroot/app.war」にWARファイルが格納される。  
-　その後、「/usr/local/tomcat/webapps/ROOT.war」へコピーされ展開される。  
-
-- /usr配下の編集はできないので、tomcatのconf関連の設定を自前で修正する場合は  
-　/home/tomcat/conf フォルダなどに設定ファイルをコピーして、CATALINA_BASE＝/home/tomcatを指定する。  
-　但し、上記設定を使用する場合は、Apache Tomcatの自動更新は無効にしておく必要がある。  
-
-Azure CLI
 ```
 REM ログイン
 az login
@@ -24,12 +13,20 @@ REM スワップ
 az webapp deployment slot swap --resource-group [リソースグループ] --name [リソース] --slot [運用：prod、その他：スロット名]
 ```
 
+## WARファイルのデプロイ
 
-### スワップ
+- AzureCLIからデプロイした場合、/api/publish APIでのデプロイ処理となる  
+　デプロイを実施すると「/home/site/wwwroot/app.war」にWARファイルが格納される。  
+　その後、「/usr/local/tomcat/webapps/ROOT.war」へコピーされ展開される。  
+
+- /usr配下の編集はできないので、tomcatのconf関連の設定を自前で修正する場合は  
+　/home/tomcat/conf フォルダなどに設定ファイルをコピーして、CATALINA_BASE＝/home/tomcatを指定する。  
+　但し、上記設定を使用する場合は、Apache Tomcatの自動更新は無効にしておく必要がある。  
+
+## スワップ
 
 スワップ機能を使用すると /home配下の全てがスロット間で切り替わってしまうので、使用しない方がよさそう。  
 使用する場合は、外部ストレージにログ出力するなど対応が必要。  
-
 
 ## 環境変数
 
@@ -41,7 +38,7 @@ CATALINA_OPTS =
 CATALINA_BASE = /home/tomcat
 ```
 
-### ロケール
+## ロケール
 
 App Serviceは、初期設定が「en-US」なので「ja-JP」設定に変更する。  
 優先順：LANGUAGE > LC_ALL > LC_xxx > LANG
@@ -63,15 +60,15 @@ LC_TELEPHONE = ja_JP.UTF-8
 LC_TIME = ja_JP.UTF-8
 ```
 
-# File Manager
+## File Manager
 
 [開発ツール]-[高度なツール]より、[移動→]をクリック  
 URLの末尾に「/newui」を指定してアクセスすると File Managerが使用できる  
 サイズが大きいファイルはアップロードできないので、[デプロイメント]-[デプロイセンター]メニューの「FTPS 資格情報」を使用した方がいい
 
-# AppService疎通確認
+## AppService疎通確認
 
-## App Service on Linux
+### App Service on Linux
 
 ```Shell
 apk update
@@ -84,9 +81,9 @@ apk add bc
 tcpping [IP] [Port]
 ```
 
-# RunbookのPowerShellによるAppService起動・停止サンプル
+## RunbookのPowerShellによるAppService起動・停止サンプル
 
-## 起動
+### 起動
 
 ```PowerShell
 $ServicePlanName = ""
@@ -142,7 +139,7 @@ if ($returnCode -eq 0) {
 exit $returnCode
 ```
 
-## 停止
+### 停止
 
 ```PowerShell
 $ServicePlanName = ""
