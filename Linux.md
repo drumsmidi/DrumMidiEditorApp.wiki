@@ -1,3 +1,14 @@
+# Tomcat
+
+```Shell
+# メモリの70%を設定
+MEM_TOTAL_KB='cat /proc/meminfo | grep MemTotal | awk '{print $2}'
+MEM_TOTAL='expr ${MEM_TOTAL_KB} / 1024'
+HEEP_SIZE='expr ${MEM_TOTAL} \* 70 / 100'
+CATALINA_OPTS=${CATALINA_OPTS} -Xms${HEEP_SIZE}m -Xmx${HEEP_SIZE}m -xx:MetaspaceSize=256m -xx:MaxMetaspaceSize=512m
+```
+
+
 # ファイル移行
 
 ## 別サーバーへのファイル移行
