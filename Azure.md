@@ -83,6 +83,13 @@ tcpping [IP] [Port]
 
 ## RunbookのPowerShellによるAppService起動・停止サンプル
 
+### Runbook
+
+- Automationサービスより、[プロセスオートメーション]-[Runbook の作成]より作成  
+　スクリプト入力後、[テストウィンドウ]で実行後、[保存][公開]と実施する必要がありそう。  
+
+- [スケジュールのリンク]より、実行スケジュールを登録する  
+
 ### 起動
 
 ```PowerShell
