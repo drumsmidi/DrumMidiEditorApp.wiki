@@ -59,7 +59,8 @@ App Service上でのSAML認証実装は、Azureの標準機能ではサポート
 　　「pom.xml」を右クリックし、[実行]-[Marven clean]、[実行]-[Marven Install]の順番で実行  
 　　「target」フォルダ配下にJARファイルが出力される
 
-詳細な設定は調べる
+　　詳細な設定は環境に合わせて設定する
+
 java-saml - pom.xml メモ
 ```XML
 <build>
@@ -85,7 +86,7 @@ java-saml - pom.xml メモ
           </relocation>
           <relocation>
             <pattern>org.apache.commons.codec</pattern>
-            <shadedPattern>java-saml-core.shaded.org.apache.commons.codec/shadedPattern>
+            <shadedPattern>java-saml-core.shaded.org.apache.commons.codec</shadedPattern>
           </relocation>
           <relocation>
             <pattern>org.slf4j</pattern>
