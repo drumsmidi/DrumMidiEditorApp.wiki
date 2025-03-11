@@ -1,5 +1,23 @@
 # App Service
 
+## メモ
+
+### WARファイルのデプロイ
+
+- デプロイを実施すると「/home/site/wwwroot/app.war」にWARファイルが格納される。  
+　その後、「/usr/local/tomcat/webapps/ROOT.war」へコピーされ展開される。  
+
+- /usr配下の編集はできないので、tomcatのconf関連の設定を自前で修正する場合は  
+　/home/tomcat/conf フォルダなどに設定ファイルをコピーして、CATALINA_BASE＝/home/tomcatを指定する。  
+　但し、上記設定を使用する場合は、Apache Tomcatの自動更新は無効にしておく必要がある。  
+
+
+### スワップ
+
+スワップ機能を使用すると /home配下の全てがスロット間で切り替わってしまうので、使用しない方がよさそう。  
+使用する場合は、外部ストレージにログ出力するなど対応が必要。  
+
+
 ## 環境変数
 
 ```
