@@ -4,12 +4,25 @@
 
 ### WARファイルのデプロイ
 
-- デプロイを実施すると「/home/site/wwwroot/app.war」にWARファイルが格納される。  
+- AzureCLIからデプロイした場合、/api/publish APIでのデプロイ処理となる  
+　デプロイを実施すると「/home/site/wwwroot/app.war」にWARファイルが格納される。  
 　その後、「/usr/local/tomcat/webapps/ROOT.war」へコピーされ展開される。  
 
 - /usr配下の編集はできないので、tomcatのconf関連の設定を自前で修正する場合は  
 　/home/tomcat/conf フォルダなどに設定ファイルをコピーして、CATALINA_BASE＝/home/tomcatを指定する。  
 　但し、上記設定を使用する場合は、Apache Tomcatの自動更新は無効にしておく必要がある。  
+
+Azure CLI
+```
+REM ログイン
+az login
+REM 環境変数の設定
+az webapp config appsettings set --resource-group [リソースグループ] --name [リソース] --settings [変数名]=[値]
+REM デプロイ
+az webapp deploy --resource-group [リソースグループ] --name [リソース] --src-path ./[package-name].war --type war --async true --clean
+REM スワップ
+az webapp deployment slot swap --resource-group [リソースグループ] --name [リソース] --slot [運用：prod、その他：スロット名]
+```
 
 
 ### スワップ
