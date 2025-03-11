@@ -227,5 +227,10 @@ REM PFXファイルから中間証明書(CA)を抽出
 openssl pkcs12 -in [pfxファイル] -cacerts -nokeys -out [caファイル名] -passin pass:[パスワード]
 ```
 
+# LDAP
 
+## データ移行
+
+LdapAdminアプリを使用して移行。Export, Inport機能で移行可能。  
+但しバージョンによっては Exportファイル内で":"が"::"で出力される場合があるので注意
 
