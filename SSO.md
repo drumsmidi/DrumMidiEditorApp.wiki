@@ -60,7 +60,45 @@ App Service上でのSAML認証実装は、Azureの標準機能ではサポート
 　　「target」フォルダ配下にJARファイルが出力される
 
 詳細な設定は調べる
-pom.xml メモ
+java-saml - pom.xml メモ
+```XML
+<build>
+  <plugins>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-shade-plugin</artifactId>
+    <version>3.2.4</version>
+    <executions>
+      <phase>package</phase>
+      <goals>
+        <goal>shade</goal>
+      </goals>
+      <configuration>
+        <promoteTransitiveDependencies>true</promoteTransitiveDependencies>
+        <artifactSet>
+          <incluedes>
+          </incluedes>
+        </artifactSet>
+        <relocations>
+          <relocation>
+            <pattern>org.apache.commons.lang3</pattern>
+            <shadedPattern>java-saml-core.shaded.org.apache.commons.lang3</shadedPattern>
+          </relocation>
+          <relocation>
+            <pattern>org.apache.commons.codec</pattern>
+            <shadedPattern>java-saml-core.shaded.org.apache.commons.codec/shadedPattern>
+          </relocation>
+          <relocation>
+            <pattern>org.slf4j</pattern>
+            <shadedPattern>java-saml-core.shaded.org.slf4j</shadedPattern>
+          </relocation>
+        </relocationgs>
+      </configuration>
+    </executions>
+  </plugins>
+</build>
+```
+
+java-saml-core - pom.xml メモ
 ```XML
 <build>
   <plugins>
@@ -77,12 +115,22 @@ pom.xml メモ
         <artifactSet>
           <incluedes>
             <include>org.apache.commons:commons-lang3</include>
+            <include>commons-codec:commons-codec</include>
+            <include>org.slf4j:slf4j-api</include>
           </incluedes>
         </artifactSet>
         <relocations>
           <relocation>
             <pattern>org.apache.commons.lang3</pattern>
             <shadedPattern>java-saml-core.shaded.org.apache.commons.lang3</shadedPattern>
+          </relocation>
+          <relocation>
+            <pattern>org.apache.commons.codec</pattern>
+            <shadedPattern>java-saml-core.shaded.org.apache.commons.codec/shadedPattern>
+          </relocation>
+          <relocation>
+            <pattern>org.slf4j</pattern>
+            <shadedPattern>java-saml-core.shaded.org.slf4j</shadedPattern>
           </relocation>
         </relocationgs>
       </configuration>
