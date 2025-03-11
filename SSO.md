@@ -165,3 +165,18 @@ openssl pkcs8 -topk8 -inform pem -nocrypt -in server.key -outform pem -out sp.pe
 
 検証用にIDPサーバーとして使用可能なサイト  
 https://fujifish.github.io/samling/samling.html  
+
+# 証明書メモ
+
+## PFX
+
+```BAT
+REM PFXファイルからサーバー証明書(CRT)を抽出
+openssl pkcs12 -in [pfxファイル] -clcerts -nokeys -out [crtファイル名] -passin pass:[パスワード]
+
+REM PFXファイルから中間証明書(CA)を抽出
+openssl pkcs12 -in [pfxファイル] -cacerts -nokeys -out [caファイル名] -passin pass:[パスワード]
+```
+
+
+
