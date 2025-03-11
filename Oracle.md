@@ -214,6 +214,23 @@ ORDER BY
 ,   A.OBJECT_NAME
 /
 ```
+## オブジェクト権限一覧
+
+```SQL
+-- ディレクトリオブジェクト権限一覧
+SELECT
+    * 
+FROM 
+    DBA_TAB_PRIVS
+WHERE
+    GRANTEE     IN ('') 
+AND OWNER   NOT IN ('')
+ORDER BY
+    OWNER
+,   TABLE_NAME
+,   PRIVILEGE
+/
+```
 
 ## リコンパイル
 
