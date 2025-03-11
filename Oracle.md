@@ -3,6 +3,8 @@
 - [パフォーマンス]-[SQL]-[SQLチューニング・アドバイザ]  
 　「履歴SQL(AWR)」から負荷の高いSQLの情報を照会可能  
 
+- SQLの検索は正直使いづらいので、SQL実行できる場合はSQL文を用意した方がいい
+
 ```SQL
 -- AWRレポート取得
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_AWR('SQL ID', NULL, NULL, 'ALL'));
