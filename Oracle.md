@@ -243,7 +243,27 @@ BEGIN
         END IF;
     END LOOP;
 
-       
+    -- リフレッシュグループ
+    DBMS_OUTPUT.PUT_LINE( 'BEGIN' ); 
+
+    FOR REC_OBJ IN
+    (
+        SELECT
+            ROWNER
+        ,   RNAME
+        FROM
+            ALL_REFRESH
+        WHERE
+            ROWNER IN ('')
+    )
+    LOOP
+        DBMS_OUTPUT.PUT_LINE( 'DBMS_REFRESH.DESTROY( NAME => ''' || REC_OBJ.ROWNER || '.' || REC_OBJ.RNAME || ''');' );
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE( 'END;' ); 
+    DBMS_OUTPUT.PUT_LINE( '/' ); 
+END;
+/       
 ```
 
 
