@@ -204,7 +204,46 @@ ORDER BY
 ## オブジェクト一括削除
 
 ```SQL
+SET SERVEROUTPUT ON
+BEGIN
+    FOR REC_OBJ IN
+    (
+        SELECT
+            A.OWNER
+        ,   A.OBJECT_TYPE
+        ,   A.OBJECT_NAME
+        ,   B.MASTER
+        FROM
+            ALL_OBJECTS    A
+        ,   ALL_MVIEW_LOGS B
+        WHERE
+            A.OBJECT_NAME = B.OBJECT_TABLE(+)
+        AND A.OBJECT_TYPE IN ( 'TABLE', 'VIEW', 'PROCEDURE', 'FUNCTION', 'PACKAGE', 'TRIGGER', 'SEQUENCE', 'SYNONYM', 'MATERIALIZED VIEW' )
+        AND A.OWNER IN ('')
+        AND (   NOT EXISTS( SELECT 'X' FROM ALL_MVIEWS C WHERE A.OBJECT_NAME = C.MVIEW_NAME AND A.OBJECT_TYPE = 'TABLE' )
+            OR  A.OBJECT_TYPE = 'MATERIALIZED VIEW' )
+        ORDER BY
+            A.OWNER
+        ,   A.OBJECT_TYPE
+        ,   NVL( B.MASTER, A.OBJECT_NAME )
+        ,   B.MASTER NULLS LAST
+    )
+    LOOP
+        IF REC_OBJ.OBJECT_TYPE = 'TABLE' THEN
+            IF REC_OBJ.MASTER IS NULL THEN
+                 -- 通常テーブル
+                 DBMS_OUTPUT.PUT_LINE( 'DROP ' || REC_OBJ.OBJECT_TYPE || ' ' || REC_OBJ.OWNER || '.' || REC_OBJ.OBJECT_NAME || ' CASCADE CONSTRAINTS PURGE;' );
+            ELSE
+                 -- マテビューログ
+                 DBMS_OUTPUT.PUT_LINE( 'DROP MATERIALIZED VIEW LOG ON ' || REC_OBJ.OWNER || '.' || REC_OBJ.MASTER || ';' );
+            END IF
+        ELSE
+            -- 通常テーブル
+            DBMS_OUTPUT.PUT_LINE( 'DROP ' || REC_OBJ.OBJECT_TYPE || ' ' || REC_OBJ.OWNER || '.' || REC_OBJ.OBJECT_NAME || ';' ); 
+        END IF;
+    END LOOP;
 
+       
 ```
 
 
