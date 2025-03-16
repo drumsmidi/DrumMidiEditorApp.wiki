@@ -8,39 +8,39 @@
 
 ### 小節移動
 
-選択した小節番号の位置へ移動します。
+選択した小節番号の位置へ移動します。  
 <img width="548" alt="image" src="https://user-images.githubusercontent.com/97685486/187019775-d91de86e-5f52-472f-a742-cccd49d6ac91.png">
 
 ### シート移動
 
-シート移動を左クリック
+シート移動を左クリック  
 <img width="76" alt="image" src="https://user-images.githubusercontent.com/97685486/187024222-b76f4d0d-ea09-4c42-8aa5-2a331e3102e6.png">
 
-ポップアップされた領域をマウス左でスライドさせ、シート位置を移動
-（ドラッグ開始位置を基準に、スライドした位置までの差分を等間隔で移動させます）
+ポップアップされた領域をマウス左でスライドさせ、シート位置を移動  
+（ドラッグ開始位置を基準に、スライドした位置までの差分を等間隔で移動させます）  
 <img width="330" alt="image" src="https://user-images.githubusercontent.com/97685486/187024239-492ee9b6-cae9-4055-9350-e7061e56eadd.png">
 
 ### 小節分割数
 
-1小節内の分割数を指定することで、指定した間隔でノート入力を行えます
+1小節内の分割数を指定することで、指定した間隔でノート入力を行えます  
 <img width="61" alt="image" src="https://user-images.githubusercontent.com/97685486/187024375-3ffc16f2-4082-42fd-aed0-9537f2f164c4.png">
 
-128分割で入力
+128分割で入力  
 <img width="464" alt="image" src="https://user-images.githubusercontent.com/97685486/187024442-e1d5b23a-e593-4a36-94c3-19e8b92ffb86.png">
 
-16分割で入力
+16分割で入力  
 <img width="462" alt="image" src="https://user-images.githubusercontent.com/97685486/187024475-dd86f769-4386-4226-9b79-054f6ff62912.png">
 
 ### サポート線
 
-[Measure no] の赤枠の範囲内で、マウス左でスライドさせるとスライドした分の等間隔のサポート線を表示します
-（マウス右クリックで、サポート線を解除）
-<img width="464" alt="image" src="https://user-images.githubusercontent.com/97685486/187027940-24118982-2eb0-4f37-8603-c4e6443a7ec7.png">
+[Measure no] の赤枠の範囲内で、マウス左でスライドさせるとスライドした分の等間隔のサポート線を表示します  
+（マウス右クリックで、サポート線を解除）  
+<img width="464" alt="image" src="https://user-images.githubusercontent.com/97685486/187027940-24118982-2eb0-4f37-8603-c4e6443a7ec7.png">  
 <img width="461" alt="image" src="https://user-images.githubusercontent.com/97685486/187027993-58af429f-cf64-46be-b90b-8c847cd24e56.png">
 
 ### シートの行列の幅調整
 
-１セルのサイズを指定します
+１セルのサイズを指定します  
 <img width="149" alt="image" src="https://user-images.githubusercontent.com/97685486/187028042-25a222d9-1e9e-4cbc-be53-6cf47ba8eb7a.png">
 
 <img width="581" alt="image" src="https://user-images.githubusercontent.com/97685486/187028074-e9b496f0-3da4-4dba-83ee-2aa034bdb0f7.png">
@@ -51,20 +51,20 @@
 
 ### 入力音量
 
-ノートON の音量を指定します。
+ノートON の音量を指定します。  
 <img width="92" alt="image" src="https://user-images.githubusercontent.com/97685486/187024558-f650b73c-c2ce-4119-8bb5-6124a6731f6a.png">
 
-指定後、ノートONを設定すると指定した音量でノートONが登録されます。
+指定後、ノートONを設定すると指定した音量でノートONが登録されます。  
 <img width="400" alt="image" src="https://user-images.githubusercontent.com/97685486/187024633-16bccf9c-1f1e-4ca4-911b-541f32e4e25b.png">
 
 ### ノート入力・削除
 
-ノートON/OFF の入力切替を行います。
+ノートON/OFF の入力切替を行います。  
 <img width="85" alt="image" src="https://user-images.githubusercontent.com/97685486/187028446-562096a0-85f9-496f-9b70-9195c24e419d.png">
 
-指定位置で
-- マウス左クリックでノート入力
-- マウス右クリックでノート削除
+指定位置で  
+- マウス左クリックでノート入力  
+- マウス右クリックでノート削除  
 <img width="321" alt="image" src="https://user-images.githubusercontent.com/97685486/187028520-7441c914-5deb-44ea-8400-633c6d14f212.png">
 
 > ノートOFF は試しに作成したので、使用はお勧めしません
@@ -73,7 +73,7 @@
 
 <img width="332" alt="image" src="https://user-images.githubusercontent.com/97685486/187028793-47882537-d61d-4bd0-942c-5688783cb607.png">
 
-マウス左押下後、マウスを移動させることで範囲選択モードとなります。
+マウス左押下後、マウスを移動させることで範囲選択モードとなります。  
 <img width="388" alt="image" src="https://user-images.githubusercontent.com/97685486/187028774-7b0e6b03-1dca-4e37-a2da-110b8cd19196.png">
 
 | タイプ | イメージ |
@@ -84,11 +84,11 @@
 
 #### 範囲選択 機能
 
-範囲選択を
-- マウス左 ドラッグ＆ドロップで、ノート/BPMの移動
-- マウス右クリックで範囲選択内のノート/BPMを削除
-- Ctrl + マウス左クリックで、範囲選択内のノート/BPMをコピー
-  再度、Ctrl + マウス左クリックすることで、その位置を基準にコピーした情報を貼り付けます
+範囲選択を  
+- マウス左 ドラッグ＆ドロップで、ノート/BPMの移動  
+- マウス右クリックで範囲選択内のノート/BPMを削除  
+- Ctrl + マウス左クリックで、範囲選択内のノート/BPMをコピー  
+  再度、Ctrl + マウス左クリックすることで、その位置を基準にコピーした情報を貼り付けます  
 
 > BPMは、[範囲選択にBPMノートを含める] を ON にしている場合のみ対象となります
 
@@ -99,10 +99,10 @@
 
 ### 音量編集モード
 
-音量編集モードを指定します。
+音量編集モードを指定します。  
 <img width="98" alt="image" src="https://user-images.githubusercontent.com/97685486/187024740-1fe39813-e15b-4a9f-a271-0d4c269fcaba.png">
 
-Volumeエリアで音量編集モード別の操作で対象ノートONの音量変更を行います。
+Volumeエリアで音量編集モード別の操作で対象ノートONの音量変更を行います。  
 <img width="466" alt="image" src="https://user-images.githubusercontent.com/97685486/187024823-695e3440-b44d-4081-a909-f1ba476807da.png">
 
 | モード | イメージ |
@@ -120,13 +120,13 @@ Volumeエリアで音量編集モード別の操作で対象ノートONの音量
 
 ### Undo/Redo
 
-ノート/BPM 入力の Undo/Redo を実行します。
+ノート/BPM 入力の Undo/Redo を実行します。  
 
 > 検証不十分：不具合あり
 
 ### WaveForm
 
-周波数解析 試作
+周波数解析 試作  
 
 > 自動採譜とか自作できないかなと思って、試作した機能。非推奨
 
