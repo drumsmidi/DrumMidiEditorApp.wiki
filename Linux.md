@@ -50,7 +50,7 @@ cat /etc/anacrontab
 
 ```SHELL
 # 圧縮
-find -L /path -type f -not \( -path '*.xml' \) -print0 | tar czvfhp data.tar.gzip -T - --null
+find -L /path -type f -not \( -path '*.xml' \) -print0 | tar czvfhp data.tar.gzip --null -T -
 
 # 解凍
 cd /
@@ -93,3 +93,46 @@ find -L /path -type l | xargs ls -la
 ln -s [ショートカット先パス] [ショートカットパス]
 ```
 
+# ファイル圧縮
+
+```SHELL
+# 前日、前月の日付取得
+BEFORE_DATE_YYYYMMDD=${date +'%Y%m%d' --date '1 day ago')
+BEFORE_DATE_YYYY_MM_DD=${date +'%Y-%m-%d' --date '1 day ago')
+BEFORE_DATE_YYYYMM=${date -d "$(date +'%Y%m01') 1 month ago" +'%Y%m')
+BEFORE_DATE_YYYY_MM=${date -d "$(date +'%Y%m01') 1 month ago" +'%Y-%m')
+
+L_LOG_DIRPATH=/home/log
+L_LOG_SEARCHTEXT=*${BEFORE_DATE_YYYY_MM}*
+L_ARCHIVE_DIRPATH=/home/log/bk
+L_ARCHIVE_FILENAME=aaa_BEFORE_DATE_YYYYMM.tar.gz
+
+cd $L_LOG_DIRPATH
+pwd
+
+if [ -f "${L_ARCHIVE_DIRPATH}/${L_ARCHIVE_FILENAME}" ]; then
+  echo "圧縮ファイルが既に存在します"
+  exit 0
+fi
+
+# 圧縮
+if ! find . -maxdepth 1 -type f -name "${L_LOG_SEARCHTEXT}" -print0 | tar czvf ${L_ARCHIVE_DIRPATH}/${L_ARCHIVE_FILENAME} -C $L_LOG_DIRPATH --null -T -; then
+  echo "圧縮ファイル作成失敗"
+  exit 1
+fi
+
+# 圧縮元ファイル削除
+for file in $(find . -maxdepth 1 -type f -name "${L_LOG_SEARCHTEXT}" -print0); do
+  echo "ファイル削除=${file}"
+  if ! rm -f $file; then
+    echo "ファイル削除失敗"
+    exit 2
+  fi
+done
+
+# 圧縮ファイル権限変更
+if ! chmod 766 $L_ARCHIVE_DIRPATH/$L_ARCHIVE_FILENAME; then
+  echo "圧縮ファイル権限変更失敗"
+  exit 3
+fi
+```
