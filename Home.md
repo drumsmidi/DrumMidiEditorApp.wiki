@@ -16,3 +16,4 @@
 | Microsoft.ML | 機械学習に使用（活用できてません） |
 | NAudio | BGM再生、周波数解析に使用 |
 | OpenCvSharp4.Windows | MP4の動画出力に使用 |
+| LiteDB | ローカルDB |
