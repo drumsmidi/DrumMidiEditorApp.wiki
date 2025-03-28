@@ -82,6 +82,26 @@ SELECT * FROM DBA_SCHEDULER_WINDOWS;
 
 # オブジェクト
 
+## ユーザー
+
+```SQL
+-- Oracleのすべてのユーザーを確認する
+SELECT * FROM ALL_USERS ORDER BY USERNAME
+/
+
+SELECT USERNAME, ACCOUNT_STATUS, LOCK_DATE FROM DBA_USERS;
+
+
+-- デフォルトのプロファイルのパスワード有効期限を無期限にする。
+ALTER PROFILE DEFAULT LIMIT PASSWORD_LIFE_TIME UNLIMITED;
+
+-- ユーザーパスワードの再設定
+--ALTER USER TEST IDENTIFIED BY "TEST";
+
+-- ユーザーアカウントロックの解除
+--ALTER USER TEST ACCOUNT UNLOCK;
+```
+
 ## オブジェクト一覧
 
 ```SQL
