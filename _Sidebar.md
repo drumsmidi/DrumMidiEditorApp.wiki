@@ -32,5 +32,7 @@
   - [パーティション](./OraclePartition)  
   - [SqlPlus](./OracleSqlPlus)  
 
-- [Spring boot](./SpringBoot)  
+- Spring boot  
+  - [Plugin](./SpringBootPlugin)  
+
 - [SSO](./SSO)  
