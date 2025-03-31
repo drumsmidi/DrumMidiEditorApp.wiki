@@ -23,7 +23,7 @@
   - [Monitor](./AzureMonitor)  
 - [HTML](./Html)  
 - [Linux](./Linux)  
-- [Oracle](./Oracle)  
+- Oracle  
   - [AWR](./OracleAWR)  
   - [統計情報](./OracleStats)  
   - [Object](./OracleObject)  
