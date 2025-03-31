@@ -24,5 +24,13 @@
 - [HTML](./Html)  
 - [Linux](./Linux)  
 - [Oracle](./Oracle)  
+  - [AWR](./OracleAWR)  
+  - [統計情報](./OracleStats)  
+  - [Object](./OracleObject)  
+  - [表領域](./OracleTableSpace)  
+  - [マテビュー](./OracleMatView)  
+  - [パーティション](./OraclePartition)  
+  - [SqlPlus](./OracleSqlPlus)  
+
 - [Spring boot](./SpringBoot)  
 - [SSO](./SSO)  
