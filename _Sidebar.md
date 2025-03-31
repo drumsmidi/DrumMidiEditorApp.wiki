@@ -34,5 +34,9 @@
 
 - Spring boot  
   - [Plugin](./SpringBootPlugin)  
+  - [Annotation](./SpringBootAnnotation)  
+  - [Thymeleaf](./SpringBootThymeleaf)  
+  - [REST API](./SpringBootRestApi)  
+  - [JDBC](./SpringBootJdbc)  
 
 - [SSO](./SSO)  
