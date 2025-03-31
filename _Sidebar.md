@@ -16,8 +16,9 @@
 - [Page. Score](./Application-:-Score)  
 - [Page. Player](./Application-:-Player)  
 
-# メモ
+# 備忘録
 - [Azure](./Azure)  
+  - [App Service](./AzureAppService)  
 - [HTML](./Html)  
 - [Linux](./Linux)  
 - [Oracle](./Oracle)  
