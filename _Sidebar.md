@@ -17,8 +17,10 @@
 - [Page. Player](./Application-:-Player)  
 
 # 備忘録
-- [Azure](./Azure)  
+- Azure  
   - [App Service](./AzureAppService)  
+  - [Automation](./AzureAutomation)  
+  - [Monitor](./AzureMonitor)  
 - [HTML](./Html)  
 - [Linux](./Linux)  
 - [Oracle](./Oracle)  
