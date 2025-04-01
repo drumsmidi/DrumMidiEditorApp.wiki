@@ -8,13 +8,13 @@
 
 ## ページ別 機能説明  
 
-- [Page. Config](./Application-:-Config)  
-- [Page. MenuBar](./Application-:-MenuBar)  
-- [Page. MusicInfo](./Application-:-MusicInfo)  
-- [Page. MidiMap](./Application-:-MidiMap)  
-- [Page. Edit](./Application-:-Edit)  
-- [Page. Score](./Application-:-Score)  
-- [Page. Player](./Application-:-Player)  
+- [Page. Config](./Application_Config)  
+- [Page. MenuBar](./Application_MenuBar)  
+- [Page. MusicInfo](./Application_MusicInfo)  
+- [Page. MidiMap](./Application_MidiMap)  
+- [Page. Edit](./Application_Edit)  
+- [Page. Score](./Application_Score)  
+- [Page. Player](./Application_Player)  
 
 # 備忘録
 - Azure  
