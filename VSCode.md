@@ -13,6 +13,10 @@
 既にVSCodeをインストールする場合は、下記拡張パックをインストールする。  
 - [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)
 
+> JDKインストールしていないと下記メッセージが表示される。  
+> Get～から取得する必要はないので、環境に合わせてJDKをダウンロード＆インストールを行う。  
+> <img width="337" alt="image" src="https://github.com/user-attachments/assets/ee1903d2-7ead-499a-9a36-c4832c373d74" />  
+
 ## その他、拡張パック
 
 後は、開発環境に合わせて必要な拡張パックをインストールする。  
