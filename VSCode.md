@@ -4,3 +4,18 @@
 # 環境構築手順
 
 [Visual Studio Code for Java](https://code.visualstudio.com/docs/languages/java#_install-visual-studio-code-for-java)
+
+新規でVSCodeをインストールする場合は、「Visual Studio Code for Java」を使用する。 
+ 
+既にVSCodeをインストールする場合は、下記拡張パックをインストールする。  
+- [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)
+
+後は、開発環境に合わせて必要な拡張パックをインストールする。  
+- [Spring Boot 拡張パック](https://marketplace.visualstudio.com/items?itemName=vmware.vscode-boot-dev-pack)
+- [Java 用 Gradle](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-gradle)
+- [コミュニティ サーバー コネクタ](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-community-server-connector)(Apache Felix、Karaf、Tomcat、Jetty など)
+- [サーバー コネクタ](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-server-connector)(Red Hat サーバー、たとえば Wildfly)
+- [MicroProfile の拡張パック](https://marketplace.visualstudio.com/items?itemName=MicroProfile-Community.vscode-microprofile-pack)
+- [チェックスタイル](https://marketplace.visualstudio.com/items?itemName=shengchen.vscode-checkstyle)
+- [ソナーリント](https://marketplace.visualstudio.com/items?itemName=SonarSource.sonarlint-vscode)
+
