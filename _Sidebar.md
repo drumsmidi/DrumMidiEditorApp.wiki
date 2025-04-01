@@ -2,8 +2,8 @@
 
 ## 環境設定  
 
-- [インストール・アンインストール](./Install-:-Install)  
-- [テーマ設定について](./Application-:-Thema)  
+- [インストール・アンインストール](./Install_Install)  
+- [テーマ設定について](./Application_Thema)  
 - [Github設定](./Github%E8%A8%AD%E5%AE%9A%E3%83%A1%E3%83%A2)
 
 ## ページ別 機能説明  
