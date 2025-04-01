@@ -4,6 +4,9 @@
 
 ## 実行環境  
 
+<img width="1227" alt="image" src="https://github.com/user-attachments/assets/472fa7d8-1e6f-41b3-8238-adcd50788ad8" />
+
+
 <img width="284" alt="image" src="https://user-images.githubusercontent.com/97685486/182602780-22433054-0a64-4e2d-a41b-3394893d5f53.png">
 
 <img width="429" alt="image" src="https://github.com/user-attachments/assets/25654163-a2a8-4d12-97e1-7dfa0ea2c083" />
