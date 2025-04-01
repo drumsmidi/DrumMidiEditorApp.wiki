@@ -1,14 +1,19 @@
 
-[参考：EclipseをやめてVisual Studio Codeに乗り換えれるか試してみる](https://qiita.com/h-r-k-matsumoto/items/406a3b48f75131a65e0a)    
-
 # 環境構築手順
 
+[参考：EclipseをやめてVisual Studio Codeに乗り換えれるか試してみる](https://qiita.com/h-r-k-matsumoto/items/406a3b48f75131a65e0a)    
+
+## VSCode新規インストール
+
+新規でVSCodeをインストールする場合は、「Visual Studio Code for Java」を使用する。  
 [Visual Studio Code for Java](https://code.visualstudio.com/docs/languages/java#_install-visual-studio-code-for-java)
 
-新規でVSCodeをインストールする場合は、「Visual Studio Code for Java」を使用する。 
- 
+## VSCodeインストール済みの場合  
+
 既にVSCodeをインストールする場合は、下記拡張パックをインストールする。  
 - [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)
+
+## その他、拡張パック
 
 後は、開発環境に合わせて必要な拡張パックをインストールする。  
 - [Spring Boot 拡張パック](https://marketplace.visualstudio.com/items?itemName=vmware.vscode-boot-dev-pack)
