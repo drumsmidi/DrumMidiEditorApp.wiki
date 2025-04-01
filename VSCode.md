@@ -16,11 +16,18 @@
 ## その他、拡張パック
 
 後は、開発環境に合わせて必要な拡張パックをインストールする。  
-- [Spring Boot 拡張パック](https://marketplace.visualstudio.com/items?itemName=vmware.vscode-boot-dev-pack)
-- [Java 用 Gradle](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-gradle)
-- [コミュニティ サーバー コネクタ](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-community-server-connector)(Apache Felix、Karaf、Tomcat、Jetty など)
-- [サーバー コネクタ](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-server-connector)(Red Hat サーバー、たとえば Wildfly)
-- [MicroProfile の拡張パック](https://marketplace.visualstudio.com/items?itemName=MicroProfile-Community.vscode-microprofile-pack)
-- [チェックスタイル](https://marketplace.visualstudio.com/items?itemName=shengchen.vscode-checkstyle)
-- [ソナーリント](https://marketplace.visualstudio.com/items?itemName=SonarSource.sonarlint-vscode)
+- [Spring Boot 拡張パック](https://marketplace.visualstudio.com/items?itemName=vmware.vscode-boot-dev-pack)  
 
+- [Java 用 Gradle](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-gradle)  
+
+- [コミュニティ サーバー コネクタ](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-community-server-connector)  
+  Tomcatのインストールは単体で実行し、コネクタ設置で接続情報を追加する感じっぽい  
+
+- [サーバー コネクタ](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-server-connector)  
+  RHELサーバーへのCI/CD？  
+
+- [チェックスタイル](https://marketplace.visualstudio.com/items?itemName=shengchen.vscode-checkstyle)  
+  Visual Studioのヒントに相当？
+
+- [ソナーリント](https://marketplace.visualstudio.com/items?itemName=SonarSource.sonarlint-vscode)  
+  ソース解析ツール。Visual StudioのCode Analysisに相当？  
