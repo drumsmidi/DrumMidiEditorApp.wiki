@@ -16,6 +16,8 @@
 ## その他、拡張パック
 
 後は、開発環境に合わせて必要な拡張パックをインストールする。  
+- [Japanese Language Pack for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=MS-CEINTL.vscode-language-pack-ja)  
+
 - [Spring Boot 拡張パック](https://marketplace.visualstudio.com/items?itemName=vmware.vscode-boot-dev-pack)  
 
 - [Java 用 Gradle](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-gradle)  
