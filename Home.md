@@ -1,6 +1,6 @@
 # 概要
 
-<img width="964" alt="image" src="https://github.com/user-attachments/assets/9ad5bd9b-6222-4257-a927-bfd70742018b" />
+<img width="1196" alt="image" src="https://github.com/user-attachments/assets/5ac718a2-7ba9-4b30-abf3-01c8caffab91" />
 
 ## 実行環境  
 
