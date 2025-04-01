@@ -17,6 +17,7 @@
 
 後は、開発環境に合わせて必要な拡張パックをインストールする。  
 - [Japanese Language Pack for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=MS-CEINTL.vscode-language-pack-ja)  
+<img width="897" alt="image" src="https://github.com/user-attachments/assets/a1fb6aaf-f8da-4f43-b0b9-d79e3a070750" />
 
 - [Spring Boot 拡張パック](https://marketplace.visualstudio.com/items?itemName=vmware.vscode-boot-dev-pack)  
 
