@@ -40,3 +40,12 @@ https://code.visualstudio.com/
 
 - [ソナーリント](https://marketplace.visualstudio.com/items?itemName=SonarSource.sonarlint-vscode)  
   ソース解析ツール。Visual StudioのCode Analysisに相当？  
+
+# GitHub連携
+
+Gitのインストールが必要。
+
+右クリックメニューなどから、Git GUIを開き「clone existing repository」を選択。  
+Target Directoryは既存のディレクトリを指定するとクローン出来ない仕様・・・  
+
+Gitの情報が存在するフォルダを開くとVSCodeが自動出来認識してくれる。  

@@ -28,10 +28,19 @@ az webapp deployment slot swap --resource-group [リソースグループ] --nam
 
 # 環境変数
 
-```
+[Azure App Service の環境変数とアプリ設定](https://learn.microsoft.com/ja-jp/azure/app-service/reference-app-settings?tabs=kudu%2Cdotnet)
+
+```SHELL
+-- タイムゾーンを変更
 WEBSITE_TIME_ZONE = Asia/Tokyo
+
+-- スワップ切り替え時に再起動する場合がある。この再起動を最小限に抑えるための設定（らしい）
 WEBSITE_ADD_SITENAME_BINDINGS_IN_APPHOST_CONFIG = 1
+
+-- 継続的な負荷上昇を検知した際に、回復動作が実行されるのを回避しておく
 WEBSITE_PROACTIVE_AUTOHEAL_ENABLED = false
+
+-- TOMCAT関連
 CATALINA_OPTS =
 CATALINA_BASE = /home/tomcat
 ```
@@ -61,7 +70,10 @@ LC_TIME = ja_JP.UTF-8
 # File Manager
 
 [開発ツール]-[高度なツール]より、[移動→]をクリック  
-URLの末尾に「/newui」を指定してアクセスすると File Managerが使用できる  
+URLの末尾に「/newui」を指定してアクセスすると File Managerが使用できる。  
+
+調査などでのログファイル参照する際などに使用する。
+
 サイズが大きいファイルはアップロードできないので、[デプロイメント]-[デプロイセンター]メニューの「FTPS 資格情報」を使用した方がいい
 
 # AppService疎通確認
@@ -78,5 +90,18 @@ apk add bc
 
 tcpping [IP] [Port]
 ```
+
+# Azure環境の別リソースへのアクセス
+
+VNET(Virtual Network)統合を行う必要がある。
+
+[リモート リソースへの接続性](https://learn.microsoft.com/ja-jp/azure/app-service/overview-security#connectivity-to-remote-resources)
+
+
+# その他メモ
+
+システムが停止しているに変わらず、メトリックなどを見た場合に毎日特定の時間帯に負荷が上昇していることがある。
+
+これは、AppServiceのOS側の処理で、日々負荷が上るタイミングがある
 
 

@@ -1,3 +1,6 @@
+
+[Red Hat Enterprise Linux](https://docs.redhat.com/ja/documentation/red_hat_enterprise_linux/9)
+
 # 基礎的なこと
 
 ## CRON
@@ -8,6 +11,81 @@ crontab -u [設定名] -e
 
 # cron設定確認
 crontab -u [設定名] -l
+```
+
+## bash_profile
+
+各システムユーザーの「.bash_profile」は要確認  
+環境変数の設定など行っている。  
+
+## umask
+
+各システムユーザーのデフォルトパーミッションの設定確認
+
+```SHELL
+# 現在の設定確認
+umask
+
+# UMASK値更新
+umask 004
+```
+
+ディレクトリ、ファイル新規作成時のデフォルトの権限から
+UMASKの値を引いた権限でディレクトリ、ファイルが作成される
+
+
+## systemmd
+
+システムの自動起動・停止設定
+
+[systemd の管理](https://docs.redhat.com/ja/documentation/red_hat_enterprise_linux/9/html/configuring_basic_system_settings/managing-systemd_configuring-basic-system-settings#managing-systemd_configuring-basic-system-settings)
+
+/etc/systemd/system/[サービス名].service
+```Shell
+[Unit]
+Description=[サービスの説明]
+After=[別サービス名].service   # 指定したサービス起動後に自身のサービスを起動する
+Before=[別サービス名].service  # 自身のサービス起動後に起動するサービス
+
+[Service]
+# ユニットの起動タイミング
+# simple  : プロセスが起動した時点で起動完了
+# forking : フォークして親プロセスが終了した時点で起動完了とする
+# oneshot : 次のユニットを実行する前に自身のプロセスを終了する
+# dbus    : D-Bus を使うプロセスで、D-Bus の接続名を見つけると起動完了
+# notify  : d_notify() 関数で起動完了のメッセージを受け取ったときに起動完了とする
+# idle    : 他のジョブが終了するまで待機する
+Type=simple
+
+ExecStart=[起動時に実行するシェルパス等]
+ExecStop=[停止時に実行するシェルパス等]
+
+# always     : 常に再起動
+# no         : 再起動しない
+# on-success : 終了コードが0の際に再起動する
+# on-failure : 終了コードが0以外の際に再起動する
+Restart=always
+
+[Install]
+# systemctl enable時の動作
+WantedBy=multi-user.target
+```
+
+```Shell
+# システムサービスのリスト表示
+# 現在ロードされているすべてのサービスユニットをリストし、使用可能なすべてのサービスユニットのステータスを表示できます。
+systemctl list-units --type service
+
+# システムサービスステータスの表示
+systemctl status [サービス名].service
+
+# systemd ユニットの起動と停止
+systemctl start [サービス名].service
+
+# systemd システムサービスの停止
+systemctl stop [サービス名].service
+
+
 ```
 
 # Tomcat
@@ -21,6 +99,11 @@ MEM_TOTAL='expr ${MEM_TOTAL_KB} / 1024'
 HEEP_SIZE='expr ${MEM_TOTAL} \* 70 / 100'
 CATALINA_OPTS=${CATALINA_OPTS} -Xms${HEEP_SIZE}m -Xmx${HEEP_SIZE}m -xx:MetaspaceSize=256m -xx:MaxMetaspaceSize=512m
 ```
+
+メモ  
+- Tomcatのバージョンを上げた際に、UMASK の設定が変わりログファイルの権限が変わることがあった。  
+確か、Tomcatの起動シェル内で UMASKの環境変数が未設定の場合に設定される初期値が変わっていた。  
+
 
 ## ログローテーション
 
@@ -50,7 +133,7 @@ cat /etc/anacrontab
 
 ```SHELL
 # 圧縮
-find -L /path -type f -not \( -path '*.xml' \) -print0 | tar czvfhp data.tar.gzip --null -T -
+find -L /path -type f -not \( -path '*.xml' \) -print0 | tar czvfp data.tar.gzip --null -T -
 
 # 解凍
 cd /
@@ -67,7 +150,6 @@ tar xfvzk data.tar.gzip
 | z | gzip形式 |
 | v | 処理中のファイル名を表示 |
 | f | アーカイブファイル名指定 |
-| h | なんでつけたんだっけ？ |
 | p | パーミッションを保持 |
 | x | アーカイブを展開 |
 | k | 展開時に既存のファイルを上書きしない |
